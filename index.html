@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuvem Quest CLF-C02</title>
+<meta name="claude:search" content="Site de estudos gamificado em português para a certificação AWS Cloud Practitioner (CLF-C02). Tem 12 módulos com lições curtas, fluxos animados passo a passo, jogos de classificar e combinar, quizzes com XP, flashcards, três laboratórios simulados (EC2, S3 e IAM) e um simulado cronometrado de 65 questões. Menu lateral com a trilha de módulos, visual limpo e animações. Também conhecido como trilha de estudos AWS ou curso Cloud Practitioner Essentials gamificado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/neon.css">
+</head>
+<body>
+<a class="sr" href="#conteudo">Ir para o conteúdo</a>
+<div id="rp" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+<div class="app">
+  <aside class="side" id="side" aria-label="Menu lateral">
+    <a class="brand" href="#home"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.5-1A4.5 4.5 0 0117 18z" fill="#fff"/></svg></span><span>Nuvem Quest<small>AWS CLF-C02</small></span></a>
+    <div class="me" aria-label="Seu progresso de experiência">
+      <div class="row1"><span class="rank" id="rank">Explorador</span><span class="n" id="xpn">0 XP</span></div>
+      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="xpbar"><i id="xpfill"></i></div>
+      <div class="sub"><span id="xpnext"></span><span id="streak"></span></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Principal"><a href="#home" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Início</a><a href="#cards" data-k="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h13a1 1 0 011 1v11"/></svg>Cartões</a><a href="#glossario" data-k="glossario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Serviços</a><a href="#labs" data-k="labs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg>Labs</a><a href="#simulado" data-k="simulado"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Simulado</a><a href="#fracos" data-k="fracos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Pontos fracos</a><a href="#plano" data-k="plano"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plano de estudo</a></nav>
+    <div class="tree-h">Trilha de módulos</div>
+    <nav class="tree" id="tree" aria-label="Módulos e lições"></nav>
+    <div class="side-foot">
+      <div class="mascot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 38a9 9 0 010-18 12 12 0 0122.5-2.5A10 10 0 0135 38z" fill="#fff" stroke="#22d3ee" stroke-width="2.4"/><g class="eye"><circle cx="19" cy="29" r="2.4" fill="#0d2236"/></g><g class="eye"><circle cx="29" cy="29" r="2.4" fill="#0d2236"/></g><path d="M21 33.5c1.6 1.6 4.4 1.6 6 0" stroke="#0d2236" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="15.5" cy="32.5" r="2" fill="#4ade80" opacity=".7"/><circle cx="32.5" cy="32.5" r="2" fill="#4ade80" opacity=".7"/></svg><span id="nuvi">Bora estudar!</span></div>
+      <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro e escuro"></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <header class="top">
+      <button class="icon-btn" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+      <a class="brand" href="#home"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.5-1A4.5 4.5 0 0117 18z" fill="#fff"/></svg></span><span>Nuvem Quest</span></a>
+      <span class="mini" id="xpmini">0 XP</span>
+    </header>
+    <main id="conteudo"><div class="wrap view" id="view"></div></main>
+    <footer><div class="wrap foot">
+      <p class="foot-c">© 2026 Nuvem Quest. Todos os direitos reservados. Projeto independente de estudo, sem afiliação com a Amazon Web Services. AWS e CLF-C02 são marcas de seus respectivos titulares.</p>
+      <nav class="foot-l" aria-label="Informações legais"><a href="#termos">Termos de uso</a><a href="#privacidade">Política de privacidade</a><a href="#cookies">Política de cookies</a><a href="#aviso">Aviso legal</a></nav>
+    </div></footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="data/m01.js"></script>
+<script src="data/m02.js"></script>
+<script src="data/m03.js"></script>
+<script src="data/m04.js"></script>
+<script src="data/m05.js"></script>
+<script src="data/m06.js"></script>
+<script src="data/m07.js"></script>
+<script src="data/m08.js"></script>
+<script src="data/m09.js"></script>
+<script src="data/m10.js"></script>
+<script src="data/m11.js"></script>
+<script src="data/m12.js"></script>
+<script src="data/m13.js"></script>
+<script src="data/quizzes-oficiais.js"></script>
+<script src="data/fluxos-extra.js"></script>
+<script src="data/banco-d1.js"></script>
+<script src="data/banco-d2.js"></script>
+<script src="data/banco-d3.js"></script>
+<script src="data/banco-d4.js"></script>
+<script src="data/glossario.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
