@@ -19,3 +19,15 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Skills da seção 6.1 | Ver pendências no relatório da Onda 0 | Instalação depende de rede e do catálogo atual |
 | `next-best-practices` | Não instalada. O repositório `vercel-labs/vercel-skills` não tem essa skill e `vercel-labs/next-skills` não tem `SKILL.md` válido. A documentação oficial já vem em `node_modules/next/dist/docs/` | Referenciada no `AGENTS.md` |
 | Skills instaladas | `vercel-react-best-practices`, `web-design-guidelines`, `vercel-composition-patterns`, `deploy-to-vercel` em `.agents/skills/` | `deploy-to-vercel` teve alerta Snyk "High" na instalação, revisar antes de o Agente 9 usar |
+
+## Agente 1 (qualidade e infraestrutura)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Lint | `eslint . --max-warnings 0`, typescript-eslint `strictTypeChecked` e `stylisticTypeChecked`, regras `jsx-a11y` como erro, `import/order`, `no-console` | Seção 6.4: avisos de acessibilidade tratados como erro |
+| Plugins | `react`, `jsx-a11y` e `import` vêm do `eslint-config-next`; só as regras foram ajustadas. `@vitest/eslint-plugin` no lugar de `eslint-plugin-vitest` | O pacote antigo não suporta ESLint 9 |
+| Hooks | pre-commit: lint-staged. commit-msg: commitlint. pre-push: `typecheck` e `test` | Seção 6.3 |
+| CI | `.github/workflows/ci.yml`: format, lint, tipos, conteúdo, testes com cobertura, `pnpm audit --prod`, build, e2e, commitlint nos PRs | Seção 6.4 |
+| Dependabot | npm e GitHub Actions, semanal | Seção 6.4, item 11 |
+| Pendente no CI | Lighthouse CI (item 9), axe (item 8) e orçamento de bundle (item 10) | Dependem de e2e e de uma home real. Entram com os Agentes 8 e 9 |
+| Proteção da `main` | Configurar no GitHub (ver relatório) | Exige permissão de admin do repositório |
