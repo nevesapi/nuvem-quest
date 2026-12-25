@@ -30,4 +30,5 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | CI | `.github/workflows/ci.yml`: format, lint, tipos, conteúdo, testes com cobertura, `pnpm audit --prod`, build, e2e, commitlint nos PRs | Seção 6.4 |
 | Dependabot | npm e GitHub Actions, semanal | Seção 6.4, item 11 |
 | Pendente no CI | Lighthouse CI (item 9), axe (item 8) e orçamento de bundle (item 10) | Dependem de e2e e de uma home real. Entram com os Agentes 8 e 9 |
-| Proteção da `main` | Configurar no GitHub (ver relatório) | Exige permissão de admin do repositório |
+| Proteção da `main` | Ativa: PR com checks `Qualidade, testes e build` e `Conventional Commits`, sem force push | Aplicada via `gh api`. `enforce_admins` ligado depois do merge do PR de ajustes |
+| Ajustes pós-Onda 1 | `engines.node` = `24.x`; `eslint-plugin-import` e `jsx-a11y` declarados; actions atualizadas (checkout v7, setup-node v7, pnpm/action-setup v6, upload-artifact v7) | Evitar upgrade automático de Node, dependência frágil e aviso de Node 20 |
