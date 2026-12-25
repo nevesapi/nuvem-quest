@@ -1,0 +1,39 @@
+{
+  "name": "nuvem-quest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nuvem Quest CLF-C02: estudo gamificado para o AWS Certified Cloud Practitioner",
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/placeholder.mjs test",
+    "test:watch": "node scripts/placeholder.mjs test:watch",
+    "test:e2e": "node scripts/placeholder.mjs test:e2e",
+    "validate:content": "node scripts/placeholder.mjs validate:content"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
+  }
+}
