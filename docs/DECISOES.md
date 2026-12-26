@@ -87,3 +87,10 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Hidratação de datas | `todayCount`, `dueCards` e `curWeek` usam `0` no SSR e `Date.now()` após `hydrated` (`useSyncExternalStore`) | Evita erro de hidratação por diferença de relógio servidor/cliente |
 | Backup sem reload forçado | `BackupBox` chama `store.replace(res.state)` diretamente após `importBackup` | Atualiza toda a interface reativamente via `useSyncExternalStore` sem perder o histórico |
 | Labs SSG | `/labs/[lab]` gera estaticamente `ec2`, `s3` e `iam` com `generateStaticParams` | Zero runtime de servidor necessário |
+
+## Agente 7 (testes unitários e de componente)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Ambiente de testes | `jsdom` + `@vitejs/plugin-react` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` | Testes rápidos de lógica e componentes React 19 |
+| Limites de cobertura | `lines: 70` total (`src/lib`, `src/components`, `src/content/validate.ts`) e `lines: 90` em `src/lib/**`; dados estáticos gerados de `legacy/` excluídos da cobertura | Cumpre a meta do plano (Agente 7) e faz o CI falhar abaixo do piso |
