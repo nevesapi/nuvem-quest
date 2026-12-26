@@ -68,3 +68,13 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Colmeia responsiva | `ResizeObserver` alterna entre 7, 5 e 4 colunas (`colsForWidth`), com links SVG navegando via `router.push` e preservando abertura em nova aba | Paridade com o favo sem rolagem do site antigo |
 | Acessibilidade nos diagramas | `role="group"`, nós interativos com `tabIndex={0}`, `role="button"`, `aria-pressed`, teclado (Enter e Espaço) e legenda `aria-live="polite"` | Regra 7 do plano e `INSTRUCOES-AGENTE.md` |
 | Sem inclinação CSS 2.5D | Mantidos os 5 diagramas isométricos reais (`TRUE_ISO_DIAGRAMS`) e 13 em camadas com profundidade, sem `rotateX`/`rotateZ` por CSS | Pedido explícito do plano (Agente 5) |
+
+## Agente 4 (lições e conteúdo interativo)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Formatação de texto | `FormattedText` (`src/components/lesson/FormattedText.tsx`) faz parse de `**negrito**`, `` `código` `` e `\n` em JSX puro | Zero `dangerouslySetInnerHTML`, elimina risco de XSS |
+| Embaralhamento SSR | Jogos e quizzes usam PRNG determinístico por `key + tentativa` (`seededRng`) | Embaralha as alternativas e evita divergência de hidratação SSR/cliente |
+| Componente `Quiz` | Adiantado para o Agente 4 em `src/components/quiz/Quiz.tsx` | Necessário para o "Teste rápido" das lições e para `/modulos/[id]/quiz`; o Agente 6 reutiliza no treino de pontos fracos |
+| Chaves de XP | Preservadas exatamente como no site antigo (`les-`, `flow-`, `game-`, `gamep-`, `chk-`, `qz-`, `modok-`, `perf-`) | Garante paridade de XP e progresso salvo |
+| Fluxo animado | `AnimatedFlow` com nós 108x64 em camadas sem inclinação 2.5D, atalhos de teclado (setas esquerda/direita), `aria-live` e `prefers-reduced-motion` | Paridade funcional e acessibilidade |
