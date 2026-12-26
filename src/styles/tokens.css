@@ -1,0 +1,120 @@
+/* Tokens de tema e tipografia do Nuvem Quest CLF-C02 (AWS Dark Neon + Claro) */
+:root {
+  --lime: #4ade80;
+  --cyan: #22d3ee;
+  --eblue: #2563eb;
+  --aws-orange: #ff9900;
+  --aws-purple: #8c4fff;
+  --aws-teal: #00a88f;
+  --violet: #2563eb;
+  --pink: #4ade80;
+
+  --r: 22px;
+  --r2: 16px;
+  --r3: 12px;
+  --side: 300px;
+
+  --neon: linear-gradient(100deg, var(--lime), var(--cyan) 50%, var(--eblue));
+
+  --f-display: var(--font-sora), 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --f-body: var(--font-inter), 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: var(--font-mono), 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Padrão escuro (alinhado ao tema neon do site antigo) */
+  --paper: #0d1520;
+  --card: #141a24;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #223046;
+  --blue: #22d3ee;
+  --blue-soft: #0f2338;
+  --accent: #4ade80;
+  --accent-ink: #071912;
+  --accent-soft: #0c2a22;
+  --ok: #4ade80;
+  --ok-soft: #0b2920;
+  --bad: #fb7185;
+  --bad-soft: #351320;
+  --warn: #ff9900;
+  --warn-soft: #2e200d;
+  --sh1: 0 0 0 1px rgba(34, 211, 238, 0.06);
+  --sh2: 0 0 0 1px rgba(37, 99, 235, 0.24), 0 14px 40px -18px rgba(34, 211, 238, 0.35);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --paper: #eef4f7;
+    --card: #ffffff;
+    --ink: #0d1b2a;
+    --muted: #4b5d73;
+    --line: #d2dde8;
+    --blue: #0b7fa8;
+    --blue-soft: #e1f3fa;
+    --accent: #0a8f5a;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcf6e8;
+    --ok: #17794f;
+    --ok-soft: #dcf1e7;
+    --bad: #b8322a;
+    --bad-soft: #f8e0dd;
+    --warn: #8a6100;
+    --warn-soft: #faf0cf;
+    --violet: #2563eb;
+    --pink: #16a36a;
+    --cyan: #0891b2;
+    --sh1: 0 1px 2px rgba(13, 34, 54, 0.06);
+    --sh2: 0 1px 2px rgba(13, 27, 42, 0.06), 0 14px 34px -16px rgba(37, 99, 235, 0.3);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #0d1520;
+  --card: #141a24;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #223046;
+  --blue: #22d3ee;
+  --blue-soft: #0f2338;
+  --accent: #4ade80;
+  --accent-ink: #071912;
+  --accent-soft: #0c2a22;
+  --ok: #4ade80;
+  --ok-soft: #0b2920;
+  --bad: #fb7185;
+  --bad-soft: #351320;
+  --warn: #ff9900;
+  --warn-soft: #2e200d;
+  --violet: #2563eb;
+  --pink: #4ade80;
+  --cyan: #22d3ee;
+  --sh1: 0 0 0 1px rgba(34, 211, 238, 0.06);
+  --sh2: 0 0 0 1px rgba(37, 99, 235, 0.24), 0 14px 40px -18px rgba(34, 211, 238, 0.35);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --paper: #eef4f7;
+  --card: #ffffff;
+  --ink: #0d1b2a;
+  --muted: #4b5d73;
+  --line: #d2dde8;
+  --blue: #0b7fa8;
+  --blue-soft: #e1f3fa;
+  --accent: #0a8f5a;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcf6e8;
+  --ok: #17794f;
+  --ok-soft: #dcf1e7;
+  --bad: #b8322a;
+  --bad-soft: #f8e0dd;
+  --warn: #8a6100;
+  --warn-soft: #faf0cf;
+  --violet: #2563eb;
+  --pink: #16a36a;
+  --cyan: #0891b2;
+  --sh1: 0 1px 2px rgba(13, 34, 54, 0.06);
+  --sh2: 0 1px 2px rgba(13, 27, 42, 0.06), 0 14px 34px -16px rgba(37, 99, 235, 0.3);
+  color-scheme: light;
+}
