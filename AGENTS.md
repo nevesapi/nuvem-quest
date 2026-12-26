@@ -8,7 +8,7 @@ Migração do site estático (`legacy/`) para Next.js + TypeScript. Leia `PLANO-
 - `pnpm lint`, `pnpm format`, `pnpm format:check`, `pnpm typecheck`
 - `pnpm test`, `pnpm test:watch`, `pnpm test:e2e`, `pnpm validate:content`
 
-`test`, `test:watch` e `validate:content` já são reais (Vitest e `tsx`). `test:e2e` ainda é marcador (`scripts/placeholder.mjs`) até o Agente 8. Conteúdo em `src/content` é gerado do `legacy/` por `scripts/gerar-conteudo.mjs`; não edite o texto à mão.
+`test`, `test:watch`, `test:e2e` e `validate:content` já são reais (Vitest, Playwright e `tsx`). Conteúdo em `src/content` é gerado do `legacy/` por `scripts/gerar-conteudo.mjs`; não edite o texto à mão.
 
 ## Regras do plano (seção 2)
 

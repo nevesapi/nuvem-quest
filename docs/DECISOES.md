@@ -94,3 +94,11 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | --- | --- | --- |
 | Ambiente de testes | `jsdom` + `@vitejs/plugin-react` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` | Testes rápidos de lógica e componentes React 19 |
 | Limites de cobertura | `lines: 70` total (`src/lib`, `src/components`, `src/content/validate.ts`) e `lines: 90` em `src/lib/**`; dados estáticos gerados de `legacy/` excluídos da cobertura | Cumpre a meta do plano (Agente 7) e faz o CI falhar abaixo do piso |
+
+## Agente 8 (testes e2e Playwright e acessibilidade)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Projetos Playwright | `chromium`, `firefox`, `webkit` e `mobile` (390x800, Chromium) contra `pnpm start -p 3100` (ou `PLAYWRIGHT_BASE_URL` no pós-deploy) | Cobre todos os motores e viewport celular contra o build de produção |
+| Cobertura de rotas | Smoke das rotas principais em todos os projetos + varredura das 98 rotas no projeto `chromium` | Mantém tempo de CI enxuto garantindo 0 erros nas 98 rotas |
+| Acessibilidade | `@axe-core/playwright` em home, lição, quiz, simulado e 4 páginas legais nos temas escuro e claro, barrando violações `serious` ou `critical` | Seção 6.4, item 8 |
