@@ -24,7 +24,19 @@ function scrollToSection(id: string) {
   el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 
-export function LessonView({ mod, lesson, index }: { mod: Module; lesson: Lesson; index: number }) {
+export type LessonModuleSummary = Pick<Module, 'id' | 'n' | 'title'> & {
+  readonly lessons: readonly { readonly id: string }[];
+};
+
+export function LessonView({
+  mod,
+  lesson,
+  index,
+}: {
+  mod: LessonModuleSummary;
+  lesson: Lesson;
+  index: number;
+}) {
   const router = useRouter();
   const state = useAppState();
   const { store, awardXp, burst } = useAppActions();
@@ -174,11 +186,11 @@ export function LessonView({ mod, lesson, index }: { mod: Module; lesson: Lesson
 
       <div className="pager">
         {prevLesson ? (
-          <Link className="btn ghost" href={`/modulos/${mod.id}/${prevLesson.id}`}>
+          <Link className="btn ghost" href={`/modulos/${mod.id}/${prevLesson.id}`} prefetch={false}>
             ← Lição anterior
           </Link>
         ) : (
-          <Link className="btn ghost" href={`/modulos/${mod.id}`}>
+          <Link className="btn ghost" href={`/modulos/${mod.id}`} prefetch={false}>
             ← Módulo
           </Link>
         )}

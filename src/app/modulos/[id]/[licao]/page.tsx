@@ -34,5 +34,16 @@ export default async function LessonPage({
   const index = mod ? mod.lessons.findIndex((l) => l.id === licao) : -1;
   const lesson = index >= 0 ? mod?.lessons[index] : undefined;
   if (!mod || !lesson) notFound();
-  return <LessonView mod={mod} lesson={lesson} index={index} />;
+  return (
+    <LessonView
+      mod={{
+        id: mod.id,
+        n: mod.n,
+        title: mod.title,
+        lessons: mod.lessons.map((l) => ({ id: l.id })),
+      }}
+      lesson={lesson}
+      index={index}
+    />
+  );
 }

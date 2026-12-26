@@ -150,7 +150,7 @@ export function HomeView() {
               Lições curtas, fluxos animados, jogos, laboratórios e simulado. Cada acerto rende XP.
             </p>
             <div className="row">
-              <Link className="btn pri" href={nx.href}>
+              <Link className="btn pri" href={nx.href} prefetch={false}>
                 Continuar: {nx.label}
               </Link>
             </div>
@@ -226,7 +226,7 @@ export function HomeView() {
 
       <div className="quick">
         {quickLinks.map((item) => (
-          <Link key={item.href} href={item.href}>
+          <Link key={item.href} href={item.href} prefetch={false}>
             <div className="card">
               <QuickIcon name={item.ic} />
               <h3>{item.title}</h3>
@@ -257,6 +257,7 @@ export function HomeView() {
                 key={m.id}
                 className={`card node${p.complete ? ' done' : ''}`}
                 href={`/modulos/${m.id}`}
+                prefetch={false}
               >
                 <span className="num">MÓDULO {String(m.n).padStart(2, '0')}</span>
                 <h3>{m.title}</h3>

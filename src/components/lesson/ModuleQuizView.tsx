@@ -8,7 +8,7 @@ import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
 
 import type { Module } from '@/content/types';
 
-export function ModuleQuizView({ mod }: { mod: Module }) {
+export function ModuleQuizView({ mod }: { mod: Pick<Module, 'id' | 'n' | 'quiz'> }) {
   const { store, awardXp } = useAppActions();
 
   const questions = useMemo(

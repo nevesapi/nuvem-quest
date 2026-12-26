@@ -12,7 +12,13 @@ export function Breadcrumbs({ items }: { items: readonly Crumb[] }) {
       {items.map((item, i) => (
         <Fragment key={`${item.label}-${i}`}>
           {i > 0 ? <span aria-hidden="true">/</span> : null}
-          {item.href ? <Link href={item.href}>{item.label}</Link> : <span>{item.label}</span>}
+          {item.href ? (
+            <Link href={item.href} prefetch={false}>
+              {item.label}
+            </Link>
+          ) : (
+            <span>{item.label}</span>
+          )}
         </Fragment>
       ))}
     </nav>

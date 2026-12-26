@@ -10,10 +10,18 @@ export function Footer() {
           titulares.
         </p>
         <nav className="foot-l" aria-label="Informações legais">
-          <Link href="/termos">Termos de uso</Link>
-          <Link href="/privacidade">Política de privacidade</Link>
-          <Link href="/cookies">Política de cookies</Link>
-          <Link href="/aviso">Aviso legal</Link>
+          <Link href="/termos" prefetch={false}>
+            Termos de uso
+          </Link>
+          <Link href="/privacidade" prefetch={false}>
+            Política de privacidade
+          </Link>
+          <Link href="/cookies" prefetch={false}>
+            Política de cookies
+          </Link>
+          <Link href="/aviso" prefetch={false}>
+            Aviso legal
+          </Link>
         </nav>
       </div>
     </footer>

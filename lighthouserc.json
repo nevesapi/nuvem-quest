@@ -11,7 +11,8 @@
       ],
       "numberOfRuns": 1,
       "settings": {
-        "chromeFlags": "--no-sandbox --headless=new"
+        "chromeFlags": "--no-sandbox --headless=new",
+        "throttlingMethod": "devtools"
       }
     },
     "assert": {

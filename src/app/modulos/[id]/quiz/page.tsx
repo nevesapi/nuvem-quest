@@ -27,5 +27,5 @@ export default async function ModuleQuizPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   const mod = modules.find((m) => m.id === id);
   if (!mod) notFound();
-  return <ModuleQuizView mod={mod} />;
+  return <ModuleQuizView mod={{ id: mod.id, n: mod.n, quiz: mod.quiz }} />;
 }

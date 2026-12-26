@@ -28,6 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '600'],
   variable: '--font-mono',
   display: 'optional',
+  preload: false,
 });
 
 const SITE_URL =

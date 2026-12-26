@@ -24,9 +24,6 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  experimental: {
-    inlineCss: true,
-  },
   headers() {
     return Promise.resolve([
       {
