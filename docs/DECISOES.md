@@ -32,3 +32,20 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Pendente no CI | Lighthouse CI (item 9), axe (item 8) e orçamento de bundle (item 10) | Dependem de e2e e de uma home real. Entram com os Agentes 8 e 9 |
 | Proteção da `main` | Ativa: PR com checks `Qualidade, testes e build` e `Conventional Commits`, sem force push | Aplicada via `gh api`. `enforce_admins` ligado depois do merge do PR de ajustes |
 | Ajustes pós-Onda 1 | `engines.node` = `24.x`; `eslint-plugin-import` e `jsx-a11y` declarados; actions atualizadas (checkout v7, setup-node v7, pnpm/action-setup v6, upload-artifact v7) | Evitar upgrade automático de Node, dependência frágil e aviso de Node 20 |
+
+## Agente 2 (dados e domínio)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Conversão | `scripts/gerar-conteudo.mjs` carrega `legacy/data` num contexto `vm` e escreve `src/content/**` e `tests/fixtures/legacy-referencia.json`. O texto nunca é redigitado | Garante conteúdo intacto (regra 3) |
+| Quizzes m4 a m6 nos módulos | O `quiz` que existia em `m04` a `m06` não foi portado | O legado sempre o sobrescreve com `quizzes-oficiais.js` (dado morto). O total de 401 confirma |
+| `fluxos-extra.js` | Virou dados: `flowsExtra` (troca `flow` por `flows` e insere blocos de imagem em m5-l1) e `extraLessons` (lição nova m5-l4). `src/content/index.ts` mescla | O arquivo antigo também alterava blocos e acrescentava uma lição, além dos fluxos |
+| Blocos | Tipos reais do legado: `ul`, `tip`, `table`, `exam`, `img`, `warn` e texto. Não há bloco "analogia" no legado | O plano lista "analogia", mas ela é um `tip` |
+| `Question` | União `SingleQuestion` (`a: number`) e `MultiQuestion` (`a: number[]`) | Mesmo formato do legado, com tipo discriminável por `Array.isArray` |
+| Limite de rótulo no `validate:content` | 16 caracteres, não 15 | O plano diz "~15". O legado tem 6 rótulos de 16 que cabem no nó. Subtítulo: 22 |
+| Estado | Mesmo formato do legado, sem campo de versão. `migrateState` completa campos ausentes e já tem o gancho `STATE_VERSION`/`MIGRATIONS` | Qualquer mudança futura de formato entra como migração |
+| Importação de backup | Retorna o estado normalizado (campos ausentes com padrão), em vez de `Object.assign` sobre o estado atual | Evita misturar progresso de dois dispositivos |
+| Aleatoriedade e relógio | `sample`, `pickWeak`, `shuffle`, `dueCards` recebem `random`; `award`, `rec`, `rateCard` recebem `now` | Testes determinísticos |
+| Vitest | `vitest.config.mts` mínimo, só `tests/unit/**`, cobertura de `src/lib` com piso de 90% de linhas | O Agente 7 amplia (meta de 70% total, jsdom, componentes) |
+| `tsx` | Executa `scripts/validate-content.ts` | Node não resolve `.ts` sem extensão |
+| Paridade | `tests/unit/content/paridade.test.ts` compara chaves, domínios, gabaritos e hash de texto de cada questão com `tests/fixtures/legacy-referencia.json` | Pedido do plano para o Agente 2 |
