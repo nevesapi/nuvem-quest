@@ -59,3 +59,12 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Estado na casca | `AppProvider` com `useSyncExternalStore` + `store.load()` em `useEffect` (só após mount) | Compatível com SSR e mantém `nuvem-quest-clf-c02-v1` |
 | Estilos | `src/styles/tokens.css` e `src/styles/global.css` consolidam `style.css` e `neon.css` sem inclinação 2.5D, com botão primário sólido, scrollbar estilizada e `prefers-reduced-motion` | Paridade visual completa e baixo risco de regressão |
 | Links antigos | `HashRedirect` no layout usa `resolveLegacyHash` (`src/lib/routes/legacy-hash.ts`) com `router.replace` | Preserva compatibilidade com `#m1-l2` e demais hashes |
+
+## Agente 5 (visuais SVG)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| SVG em JSX puro | Colmeia (`Honeycomb`), cena da home (`HomeScene`) e todos os 18 diagramas (`LessonDiagram` + `diagrams.tsx`) escritos em JSX nativo, sem `dangerouslySetInnerHTML` | Segurança, composição React e tipagem estrita |
+| Colmeia responsiva | `ResizeObserver` alterna entre 7, 5 e 4 colunas (`colsForWidth`), com links SVG navegando via `router.push` e preservando abertura em nova aba | Paridade com o favo sem rolagem do site antigo |
+| Acessibilidade nos diagramas | `role="group"`, nós interativos com `tabIndex={0}`, `role="button"`, `aria-pressed`, teclado (Enter e Espaço) e legenda `aria-live="polite"` | Regra 7 do plano e `INSTRUCOES-AGENTE.md` |
+| Sem inclinação CSS 2.5D | Mantidos os 5 diagramas isométricos reais (`TRUE_ISO_DIAGRAMS`) e 13 em camadas com profundidade, sem `rotateX`/`rotateZ` por CSS | Pedido explícito do plano (Agente 5) |
