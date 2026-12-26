@@ -78,3 +78,12 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Componente `Quiz` | Adiantado para o Agente 4 em `src/components/quiz/Quiz.tsx` | Necessário para o "Teste rápido" das lições e para `/modulos/[id]/quiz`; o Agente 6 reutiliza no treino de pontos fracos |
 | Chaves de XP | Preservadas exatamente como no site antigo (`les-`, `flow-`, `game-`, `gamep-`, `chk-`, `qz-`, `modok-`, `perf-`) | Garante paridade de XP e progresso salvo |
 | Fluxo animado | `AnimatedFlow` com nós 108x64 em camadas sem inclinação 2.5D, atalhos de teclado (setas esquerda/direita), `aria-live` e `prefers-reduced-motion` | Paridade funcional e acessibilidade |
+
+## Agente 6 (prática e telas de estudo)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Telas completas | Home (`HomeView`), Simulado (`ExamRunner`), Pontos fracos (`WeakTrainer`), Cartões (`Flashcard` + `FlashcardDeck`), Serviços (`ServicesCatalog`), Labs (`LabsHub`, `Ec2Lab`, `S3Lab`, `IamLab`) e Plano (`StudyPlan` + `BackupBox`) | Paridade funcional 100% com o site antigo |
+| Hidratação de datas | `todayCount`, `dueCards` e `curWeek` usam `0` no SSR e `Date.now()` após `hydrated` (`useSyncExternalStore`) | Evita erro de hidratação por diferença de relógio servidor/cliente |
+| Backup sem reload forçado | `BackupBox` chama `store.replace(res.state)` diretamente após `importBackup` | Atualiza toda a interface reativamente via `useSyncExternalStore` sem perder o histórico |
+| Labs SSG | `/labs/[lab]` gera estaticamente `ec2`, `s3` e `iam` com `generateStaticParams` | Zero runtime de servidor necessário |

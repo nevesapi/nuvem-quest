@@ -30,6 +30,7 @@ interface Particle {
 export interface AppActions {
   readonly store: Store;
   readonly hydrated: boolean;
+  readonly now: number;
   readonly toast: (msg: string) => void;
   readonly burst: (x: number, y: number, count?: number) => void;
   readonly awardXp: (key: string, xp: number, msg?: string) => boolean;
@@ -52,6 +53,12 @@ const CONFETTI_COLORS = ['#4ade80', '#22d3ee', '#2563eb', '#ff9900', '#8c4fff'] 
 const emptySubscribe = () => () => {
   /* sem assinatura */
 };
+
+let cachedClientNow: number | null = null;
+function getClientNow(): number {
+  cachedClientNow ??= Date.now();
+  return cachedClientNow;
+}
 
 let singletonStore: Store | null = null;
 function getClientStore(): Store {
@@ -85,6 +92,7 @@ export function AppProvider({
     () => true,
     () => false,
   );
+  const now = useSyncExternalStore(emptySubscribe, getClientNow, () => 0);
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
   const [particles, setParticles] = useState<readonly Particle[]>([]);
@@ -183,8 +191,8 @@ export function AppProvider({
   );
 
   const actions = useMemo<AppActions>(
-    () => ({ store, hydrated, toast, burst, awardXp, recordQuestion, setTheme }),
-    [store, hydrated, toast, burst, awardXp, recordQuestion, setTheme],
+    () => ({ store, hydrated, now, toast, burst, awardXp, recordQuestion, setTheme }),
+    [store, hydrated, now, toast, burst, awardXp, recordQuestion, setTheme],
   );
 
   const value = useMemo<AppContextValue>(
