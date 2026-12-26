@@ -49,3 +49,13 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Vitest | `vitest.config.mts` mínimo, só `tests/unit/**`, cobertura de `src/lib` com piso de 90% de linhas | O Agente 7 amplia (meta de 70% total, jsdom, componentes) |
 | `tsx` | Executa `scripts/validate-content.ts` | Node não resolve `.ts` sem extensão |
 | Paridade | `tests/unit/content/paridade.test.ts` compara chaves, domínios, gabaritos e hash de texto de cada questão com `tests/fixtures/legacy-referencia.json` | Pedido do plano para o Agente 2 |
+
+## Agente 3 (casca, tema e sistema visual)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Fontes | `next/font/google` (Sora, Inter, JetBrains Mono) hospedadas no próprio site via variáveis CSS `--font-sora`, `--font-inter`, `--font-mono` | Elimina requisições externas ao Google Fonts; páginas de privacidade e cookies atualizadas |
+| Tema sem flash | Script inline estático no `<head>` de `layout.tsx` lê `localStorage['nuvem-quest-clf-c02-v1'].theme` ou `prefers-color-scheme` antes da pintura; `suppressHydrationWarning` em `<html>` | Evita piscar tema e evita erro de hidratação |
+| Estado na casca | `AppProvider` com `useSyncExternalStore` + `store.load()` em `useEffect` (só após mount) | Compatível com SSR e mantém `nuvem-quest-clf-c02-v1` |
+| Estilos | `src/styles/tokens.css` e `src/styles/global.css` consolidam `style.css` e `neon.css` sem inclinação 2.5D, com botão primário sólido, scrollbar estilizada e `prefers-reduced-motion` | Paridade visual completa e baixo risco de regressão |
+| Links antigos | `HashRedirect` no layout usa `resolveLegacyHash` (`src/lib/routes/legacy-hash.ts`) com `router.replace` | Preserva compatibilidade com `#m1-l2` e demais hashes |
