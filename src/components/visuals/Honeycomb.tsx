@@ -140,7 +140,7 @@ export function Honeycomb({
                   key={m.id}
                   href={href}
                   className={`hx-tile${isAct ? ' active' : ''}${complete ? ' done' : ''}`}
-                  aria-label={`Abrir Módulo ${m.n}: ${m.title}`}
+                  aria-label={`M${numTxt} ${meta.s} · Abrir Módulo ${m.n}: ${m.title}`}
                   style={{ '--hx-c': c } as CSSProperties}
                   onMouseEnter={() => {
                     setStatusTip(tip);
@@ -202,7 +202,7 @@ export function Honeycomb({
                       className="hx-num"
                     >
                       M{numTxt}
-                    </text>
+                    </text>{' '}
                     <g
                       transform={`translate(${(cx - 11.5).toFixed(1)},${(cy - 16).toFixed(1)}) scale(0.96)`}
                       fill="none"
@@ -213,7 +213,7 @@ export function Honeycomb({
                       className="hx-ic"
                     >
                       <ModuleIconPaths id={m.id} />
-                    </g>
+                    </g>{' '}
                     <text
                       x={cx.toFixed(1)}
                       y={(cy + 19.5).toFixed(1)}

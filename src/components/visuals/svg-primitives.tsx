@@ -418,7 +418,11 @@ export function NodeCard({
   const resolvedTip = tip ?? `${title}${sub ? `: ${sub}` : ''}`;
 
   return (
-    <InteractiveGroup tip={resolvedTip} label={title} callbacks={callbacks}>
+    <InteractiveGroup
+      tip={resolvedTip}
+      label={sub ? `${title} ${sub}` : title}
+      callbacks={callbacks}
+    >
       <g className="iv-depth" fill={color} stroke={color} strokeOpacity={0.4} strokeWidth={0.8}>
         <rect x={x + 6} y={y + 8} width={w} height={h} rx={11} fillOpacity={0.34} />
         <rect x={x + 4} y={y + 5.5} width={w} height={h} rx={11} fillOpacity={0.24} />
