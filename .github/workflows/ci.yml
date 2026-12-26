@@ -81,7 +81,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Publicar relatório do Lighthouse CI
-        if: always() && hashFiles('.lighthouseci/**') != ''
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse-report
