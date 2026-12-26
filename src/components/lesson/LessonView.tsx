@@ -11,7 +11,7 @@ import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
 
 import { BlockRenderer } from './BlockRenderer';
 
-import type { Lesson, Module } from '@/content';
+import type { Lesson, Module } from '@/content/types';
 import type { MouseEvent } from 'react';
 
 function scrollToSection(id: string) {

@@ -13,7 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 
-import { rec } from '@/lib/quiz';
+import { rec } from '@/lib/quiz/rec';
 import { createStore, type SavedState, type Store } from '@/lib/state';
 import { RANKS, award, rankIdx } from '@/lib/xp';
 

@@ -4,9 +4,10 @@ import { useMemo, useState, type MouseEvent } from 'react';
 
 import { useAppActions, useAppState } from '@/components/shell/AppProvider';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
-import { glossary, modules } from '@/content';
+import { glossary } from '@/content/glossary';
+import { modules } from '@/content/modules-merged';
 import { MAX_BOX, boxOf, dueCards, isMastered, rateCard, type Card } from '@/lib/cards';
-import { shuffle } from '@/lib/quiz';
+import { shuffle } from '@/lib/quiz/helpers';
 
 import { Flashcard } from './Flashcard';
 

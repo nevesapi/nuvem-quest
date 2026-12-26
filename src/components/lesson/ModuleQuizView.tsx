@@ -6,7 +6,7 @@ import { Quiz, type QuizFinishResult } from '@/components/quiz/Quiz';
 import { useAppActions } from '@/components/shell/AppProvider';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
 
-import type { Module } from '@/content';
+import type { Module } from '@/content/types';
 
 export function ModuleQuizView({ mod }: { mod: Module }) {
   const { store, awardXp } = useAppActions();

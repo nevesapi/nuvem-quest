@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
 
 import { useAppState } from '@/components/shell/AppProvider';
-import { modules } from '@/content';
+import { moduleCatalog } from '@/content/catalog';
 
 import { MOD_META, ModuleIconPaths, PAL } from './icons';
 import { BaseDefs, hexPts, ptsStr } from './svg-primitives';
@@ -61,13 +61,13 @@ export function Honeycomb({
   }, []);
 
   const byNum = useMemo(() => {
-    const map = new Map<number, (typeof modules)[number]>();
-    for (const m of modules) map.set(m.n, m);
+    const map = new Map<number, (typeof moduleCatalog)[number]>();
+    for (const m of moduleCatalog) map.set(m.n, m);
     return map;
   }, []);
 
   const activeMod = useMemo(
-    () => (activeId ? (modules.find((m) => m.id === activeId) ?? null) : null),
+    () => (activeId ? (moduleCatalog.find((m) => m.id === activeId) ?? null) : null),
     [activeId],
   );
 

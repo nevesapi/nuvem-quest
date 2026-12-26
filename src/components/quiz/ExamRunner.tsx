@@ -1,14 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { FormattedText } from '@/components/lesson/FormattedText';
 import { useAppActions, useAppState } from '@/components/shell/AppProvider';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
-import { DOMAIN_IDS, DOMAINS, modules, type DomainId, type Question } from '@/content';
-import { allQuestions, isMulti, isRight, sample, shuffle } from '@/lib/quiz';
+import { TOTAL_QUESTIONS, moduleCatalog } from '@/content/catalog';
+import { DOMAIN_IDS, DOMAINS } from '@/content/domains';
+import { isMulti, isRight, shuffle } from '@/lib/quiz/helpers';
 import { modOf } from '@/lib/weak';
+
+import type { DomainId, Question } from '@/content/types';
 
 const LETTERS = 'ABCDE';
 
@@ -37,16 +40,16 @@ function formatTime(secs: number): string {
 
 function sourceName(q: Question): string {
   if (q.mod === 'bank') return `Banco · ${q.t ?? ''}`;
-  const mod = modules.find((m) => m.id === q.mod);
+  const mod = moduleCatalog.find((m) => m.id === q.mod);
   return mod ? mod.title : '';
 }
 
 export function ExamRunner() {
   const state = useAppState();
   const { store, awardXp, recordQuestion } = useAppActions();
-  const bank = useMemo(() => allQuestions(), []);
 
   const [exam, setExam] = useState<ActiveExam | null>(null);
+  const [starting, setStarting] = useState(false);
   const [answers, setAnswers] = useState<readonly (readonly number[])[]>([]);
   const [flags, setFlags] = useState<readonly boolean[]>([]);
   const [cur, setCur] = useState(0);
@@ -125,19 +128,26 @@ export function ExamRunner() {
     };
   }, [exam, finishExam]);
 
-  const startExam = (count: number, mins: number) => {
-    const qs = sample(bank, count);
-    const orders = qs.map((q) => shuffle(q.o.map((_, i) => i)));
-    const initialAnswers = qs.map(() => []);
-    answersRef.current = initialAnswers;
-    setExam({ questions: qs, orders, totalSeconds: mins * 60 });
-    setAnswers(initialAnswers);
-    setFlags(qs.map(() => false));
-    setCur(0);
-    setSecondsLeft(mins * 60);
-    setConfirmUnanswered(false);
-    setResult(null);
-    if (typeof window !== 'undefined') window.scrollTo(0, 0);
+  const startExam = async (count: number, mins: number) => {
+    if (starting) return;
+    setStarting(true);
+    try {
+      const { allQuestions, sample } = await import('@/lib/quiz');
+      const qs = sample(allQuestions(), count);
+      const orders = qs.map((q) => shuffle(q.o.map((_, i) => i)));
+      const initialAnswers = qs.map(() => []);
+      answersRef.current = initialAnswers;
+      setExam({ questions: qs, orders, totalSeconds: mins * 60 });
+      setAnswers(initialAnswers);
+      setFlags(qs.map(() => false));
+      setCur(0);
+      setSecondsLeft(mins * 60);
+      setConfirmUnanswered(false);
+      setResult(null);
+      if (typeof window !== 'undefined') window.scrollTo(0, 0);
+    } finally {
+      setStarting(false);
+    }
   };
 
   if (result) {
@@ -205,7 +215,9 @@ export function ExamRunner() {
             const userAns = result.answers[i] ?? [];
             const correctIndices: readonly number[] = typeof q.a === 'number' ? [q.a] : q.a;
             const targetModId = modOf(q);
-            const targetMod = targetModId ? modules.find((m) => m.id === targetModId) : undefined;
+            const targetMod = targetModId
+              ? moduleCatalog.find((m) => m.id === targetModId)
+              : undefined;
 
             return (
               <div key={q.key} className="card">
@@ -468,16 +480,17 @@ export function ExamRunner() {
       <div className="callout warn">
         <span className="tag">Antes de começar</span>
         <p>
-          O banco tem {bank.length} questões. Cada tentativa sorteia um conjunto diferente. A nota
-          mostrada é uma estimativa: a AWS usa escala de 100 a 1000 e nota mínima de 700.
+          O banco tem {TOTAL_QUESTIONS} questões. Cada tentativa sorteia um conjunto diferente. A
+          nota mostrada é uma estimativa: a AWS usa escala de 100 a 1000 e nota mínima de 700.
         </p>
       </div>
       <div className="row">
         <button
           className="btn"
           type="button"
+          disabled={starting}
           onClick={() => {
-            startExam(20, 30);
+            void startExam(20, 30);
           }}
         >
           Treino rápido (20 questões, 30 min)
@@ -485,8 +498,9 @@ export function ExamRunner() {
         <button
           className="btn"
           type="button"
+          disabled={starting}
           onClick={() => {
-            startExam(40, 60);
+            void startExam(40, 60);
           }}
         >
           Treino rápido (40 questões, 60 min)
@@ -494,8 +508,9 @@ export function ExamRunner() {
         <button
           className="btn pri"
           type="button"
+          disabled={starting}
           onClick={() => {
-            startExam(65, 90);
+            void startExam(65, 90);
           }}
         >
           Simulado completo (65 questões, 90 min)

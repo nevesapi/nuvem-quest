@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
-import { modules } from '@/content';
+import { moduleCatalog } from '@/content/catalog';
 import { RANKS, rankIdx } from '@/lib/xp';
 
 import { useAppState } from './AppProvider';
@@ -123,7 +123,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     setToggled((prev) => ({ ...prev, [id]: !currentlyOpen }));
   };
 
-  const orderedModules = useMemo(() => [...modules].sort((a, b) => a.n - b.n), []);
+  const orderedModules = useMemo(() => [...moduleCatalog].sort((a, b) => a.n - b.n), []);
 
   return (
     <aside className="side" id="side" aria-label="Menu lateral">

@@ -107,8 +107,9 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 
 | Tema | Decisão | Motivo |
 | --- | --- | --- |
-| Cabeçalhos de segurança | `CSP` sem origens externas (`'self'` + `'unsafe-inline'` exigido pela hidratação do Next.js e pelo script estático de tema), `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` e cache imutável em `/_next/static/*` | Seção 4 (Agente 9) |
+| Cabeçalhos de segurança | `CSP` sem origens externas (`'self'` + `'unsafe-inline'` exigido pela hidratação do Next.js e pelo script estático de tema), `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`; cache imutável em `/_next/static/*` mantido no padrão nativo do Next.js para não interferir em `next dev` | Seção 4 (Agente 9) |
 | SEO e ícone | `robots.ts`, `sitemap.ts` (98 rotas), Open Graph/Twitter em `layout.tsx` e `icon.svg` | Sem 404 de favicon e indexação limpa |
-| Orçamento de bundle | `scripts/check-bundle-budget.mjs` no CI: linha de base 315,5 KB gzip na home, falha acima de +10% (348 KB gzip) | Seção 6.4, item 10 |
+| Otimização de bundle e LCP | `src/content/catalog.ts` (metadados leves), `src/content/modules-merged.ts`, `src/lib/quiz/helpers.ts`, `src/lib/quiz/rec.ts`, carregamento dinâmico do banco de 401 questões no `ExamRunner` e remoção da animação `opacity: 0` no `.view > *` | Reduziu o JS inicial da home de 315,5 KB para 194,4 KB gzip (-38%) e eliminou o atraso artificial do LCP no Lighthouse CI |
+| Orçamento de bundle | `scripts/check-bundle-budget.mjs` no CI: linha de base 194,4 KB gzip na home, falha acima de +10% (214 KB gzip) | Seção 6.4, item 10 |
 | Lighthouse CI | `lighthouserc.json` no CI exigindo Performance >= 90, A11y >= 95, Boas práticas >= 95, SEO >= 90, LCP <= 2,5 s, CLS <= 0,1, TBT <= 200 ms, salvando artefato em `.lighthouseci` | Seção 6.4, item 9 |
 | Smoke pós-deploy | `.github/workflows/preview-smoke.yml` roda `routes-and-redirects.spec.ts` contra a URL de preview da Vercel em `deployment_status` | Seção 4 (Agente 9, item 5) |

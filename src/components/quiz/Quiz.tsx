@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 
 import { FormattedText } from '@/components/lesson/FormattedText';
 import { useAppActions } from '@/components/shell/AppProvider';
-import { isMulti, isRight, shuffle } from '@/lib/quiz';
+import { isMulti, isRight, shuffle } from '@/lib/quiz/helpers';
 
 export interface QuizQuestion {
   readonly key?: string;

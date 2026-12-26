@@ -41,10 +41,11 @@ modulosBase.forEach((m) => {
 });
 escrever(
   dest('src', 'content', 'modules', 'index.ts'),
-  `${CABECALHO}import type { Module } from '../types';\n\n` +
+  `${CABECALHO}` +
     modulosBase
       .map((m) => `import { ${m.id} } from './m${String(m.n).padStart(2, '0')}';`)
       .join('\n') +
+    `\n\nimport type { Module } from '../types';` +
     `\n\n/** Módulos como nos arquivos m01 a m13 do site antigo (sem quizzes oficiais nem fluxos extras). */\nexport const baseModules: readonly Module[] = [${modulosBase.map((m) => m.id).join(', ')}];\n`,
 );
 
@@ -127,6 +128,45 @@ for (const d of [1, 2, 3, 4]) {
 escrever(
   dest('src', 'content', 'glossary.ts'),
   `${CABECALHO}import type { GlossaryTerm } from './types';\n\nexport const glossary: readonly GlossaryTerm[] = ${J(L.glossario)};\n`,
+);
+
+/* ---------- catálogo leve (usado por Sidebar, Colmeia e Home sem puxar os textos completos) ---------- */
+const catalogo = L.comFluxos.map((m) => ({
+  id: m.id,
+  n: m.n,
+  domain: m.domain,
+  title: m.title,
+  sub: m.sub,
+  blurb: m.blurb,
+  quizCount: (m.quiz ?? []).length,
+  lessons: m.lessons.map((l) => ({ id: l.id, title: l.title })),
+}));
+const chavesCartoes = [
+  ...L.comFluxos.flatMap((m) =>
+    m.lessons.flatMap((l) => (l.terms ?? []).map(([t]) => `${m.id}-${l.id}-${t}`)),
+  ),
+  ...L.glossario.map((g) => `g-${g.n}`),
+];
+const totalQuestoes = catalogo.reduce((acc, m) => acc + m.quizCount, 0) + L.banco.length;
+escrever(
+  dest('src', 'content', 'catalog.ts'),
+  `${CABECALHO}import type { DomainId } from './types';\n\n` +
+    `export interface ModuleSummary {\n` +
+    `  readonly id: string;\n` +
+    `  readonly n: number;\n` +
+    `  readonly domain: DomainId;\n` +
+    `  readonly title: string;\n` +
+    `  readonly sub: string;\n` +
+    `  readonly blurb: string;\n` +
+    `  readonly quizCount: number;\n` +
+    `  readonly lessons: readonly { readonly id: string; readonly title: string }[];\n` +
+    `}\n\n` +
+    `/** Metadados leves dos 13 módulos (evita carregar todo o conteúdo no bundle da casca e da home). */\n` +
+    `export const moduleCatalog: readonly ModuleSummary[] = ${J(catalogo)};\n\n` +
+    `/** Chaves de todos os cartões de estudo (termos das lições + glossário), para contagem na home. */\n` +
+    `export const cardKeys: readonly string[] = ${J(chavesCartoes)};\n\n` +
+    `/** Total de questões disponíveis para o simulado (quizzes dos módulos + banco). */\n` +
+    `export const TOTAL_QUESTIONS = ${totalQuestoes};\n`,
 );
 
 /* ---------- referência para o teste de paridade ---------- */

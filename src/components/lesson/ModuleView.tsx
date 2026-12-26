@@ -6,7 +6,9 @@ import { useAppState } from '@/components/shell/AppProvider';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
 import { Honeycomb } from '@/components/visuals/Honeycomb';
 import { ProgressRing } from '@/components/visuals/icons';
-import { DOMAINS, type Module } from '@/content';
+import { DOMAINS } from '@/content/domains';
+
+import type { Module } from '@/content/types';
 
 export function ModuleView({ mod }: { mod: Module }) {
   const state = useAppState();

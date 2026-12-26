@@ -1,11 +1,11 @@
 // Verifica o orçamento de JS inicial da home (/). Falha se crescer mais de 10% acima da linha de base.
-// Linha de base medida em 2026-12-26 (Onda 4, Agente 9): 315,5 KB gzip -> teto (+10%): 348 KB gzip.
+// Linha de base medida em 2026-12-26 (Onda 4, Agente 9, após eliminação de imports de barril): 194,4 KB gzip -> teto (+10%): 214 KB gzip.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-const BASELINE_GZ_KB = 315.5;
+const BASELINE_GZ_KB = 194.4;
 const MAX_GZ_KB = Math.ceil(BASELINE_GZ_KB * 1.1);
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

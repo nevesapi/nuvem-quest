@@ -3,17 +3,17 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 
-import { buildAllCards } from '@/components/cards/FlashcardDeck';
 import { useAppActions, useAppState } from '@/components/shell/AppProvider';
 import { HomeScene } from '@/components/visuals/HomeScene';
 import { Honeycomb } from '@/components/visuals/Honeycomb';
 import { ProgressRing, QuickIcon, type QuickIconName } from '@/components/visuals/icons';
-import { DOMAIN_IDS, DOMAINS, modules, type Module } from '@/content';
+import { cardKeys, moduleCatalog, type ModuleSummary } from '@/content/catalog';
+import { DOMAIN_IDS, DOMAINS } from '@/content/domains';
 import { DAILY_GOAL, RANKS, rankIdx, todayCount } from '@/lib/xp';
 
 import type { SavedState } from '@/lib/state';
 
-function modProgress(m: Module, state: SavedState) {
+function modProgress(m: ModuleSummary, state: SavedState) {
   const done = m.lessons.filter((l) => Boolean(state.lessons[`${m.id}-${l.id}`])).length;
   const quizBest = state.quiz[m.id]?.best ?? null;
   const complete = done === m.lessons.length && quizBest !== null && quizBest >= 70;
@@ -24,7 +24,7 @@ function modProgress(m: Module, state: SavedState) {
 }
 
 function nextStep(state: SavedState): { href: string; label: string } {
-  for (const m of modules) {
+  for (const m of moduleCatalog) {
     for (const l of m.lessons) {
       if (!state.lessons[`${m.id}-${l.id}`]) {
         return { href: `/modulos/${m.id}/${l.id}`, label: `Módulo ${m.n} · ${l.title}` };
@@ -68,7 +68,7 @@ const BADGES: readonly BadgeDef[] = [
   {
     name: 'Módulo fechado',
     desc: 'Conclua um módulo inteiro',
-    check: (s) => modules.some((m) => modProgress(m, s).complete),
+    check: (s) => moduleCatalog.some((m) => modProgress(m, s).complete),
   },
   {
     name: 'Colecionador',
@@ -84,21 +84,24 @@ const BADGES: readonly BadgeDef[] = [
   {
     name: 'Cloud Practitioner',
     desc: 'Conclua todos os módulos',
-    check: (s) => modules.length > 0 && modules.every((m) => modProgress(m, s).complete),
+    check: (s) =>
+      moduleCatalog.length > 0 && moduleCatalog.every((m) => modProgress(m, s).complete),
   },
 ];
 
 export function HomeView() {
   const state = useAppState();
   const { hydrated, now } = useAppActions();
-  const cards = useMemo(() => buildAllCards(), []);
-  const orderedModules = useMemo(() => [...modules].sort((a, b) => a.n - b.n), []);
+  const orderedModules = useMemo(() => [...moduleCatalog].sort((a, b) => a.n - b.n), []);
 
   const nx = nextStep(state);
-  const totalLessons = useMemo(() => modules.reduce((acc, m) => acc + m.lessons.length, 0), []);
+  const totalLessons = useMemo(
+    () => moduleCatalog.reduce((acc, m) => acc + m.lessons.length, 0),
+    [],
+  );
   const doneLessons = Object.keys(state.lessons).length;
   const overall = Math.round(
-    modules.reduce((acc, m) => acc + modProgress(m, state).pct, 0) / modules.length,
+    moduleCatalog.reduce((acc, m) => acc + modProgress(m, state).pct, 0) / moduleCatalog.length,
   );
 
   const idx = rankIdx(state.xp);
@@ -111,9 +114,9 @@ export function HomeView() {
 
   const dueCount = useMemo(
     () =>
-      cards.filter((c) => (state.cards[c.key] ?? 0) < 4 && (state.cardDue[c.key] ?? 0) <= now)
+      cardKeys.filter((key) => (state.cards[key] ?? 0) < 4 && (state.cardDue[key] ?? 0) <= now)
         .length,
-    [cards, now, state.cardDue, state.cards],
+    [now, state.cardDue, state.cards],
   );
   const answeredCount = Object.keys(state.qstat).length;
   const weakHint =
@@ -188,7 +191,7 @@ export function HomeView() {
 
           <div className="dom">
             {DOMAIN_IDS.map((d) => {
-              const ms = modules.filter((m) => m.domain === d);
+              const ms = moduleCatalog.filter((m) => m.domain === d);
               const pct = ms.length
                 ? Math.round(ms.reduce((acc, m) => acc + modProgress(m, state).pct, 0) / ms.length)
                 : 0;
@@ -243,7 +246,8 @@ export function HomeView() {
 
       <details className="fold">
         <summary>
-          Ver módulos em lista, com progresso <span className="tag">{modules.length} módulos</span>
+          Ver módulos em lista, com progresso{' '}
+          <span className="tag">{moduleCatalog.length} módulos</span>
         </summary>
         <div className="map">
           {orderedModules.map((m) => {
