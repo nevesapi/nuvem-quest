@@ -17,10 +17,10 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "prepare": "husky",
-    "test": "node scripts/placeholder.mjs test",
-    "test:watch": "node scripts/placeholder.mjs test:watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:e2e": "node scripts/placeholder.mjs test:e2e",
-    "validate:content": "node scripts/placeholder.mjs validate:content"
+    "validate:content": "tsx scripts/validate-content.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -33,6 +33,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vitest/eslint-plugin": "^1.6.29",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
@@ -44,7 +45,9 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
   }
 }

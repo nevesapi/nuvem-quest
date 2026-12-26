@@ -68,7 +68,7 @@ export default defineConfig([
     rules: { ...a11yComoErro },
   },
   {
-    files: ['scripts/**', '*.config.{js,mjs,ts}'],
+    files: ['scripts/**', '*.config.{js,mjs,ts,mts}'],
     rules: { 'no-console': 'off' },
   },
   {
