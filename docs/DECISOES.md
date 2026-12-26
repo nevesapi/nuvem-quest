@@ -102,3 +102,14 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Projetos Playwright | `chromium`, `firefox`, `webkit` e `mobile` (390x800, Chromium) contra `pnpm start -p 3100` (ou `PLAYWRIGHT_BASE_URL` no pós-deploy) | Cobre todos os motores e viewport celular contra o build de produção |
 | Cobertura de rotas | Smoke das rotas principais em todos os projetos + varredura das 98 rotas no projeto `chromium` | Mantém tempo de CI enxuto garantindo 0 erros nas 98 rotas |
 | Acessibilidade | `@axe-core/playwright` em home, lição, quiz, simulado e 4 páginas legais nos temas escuro e claro, barrando violações `serious` ou `critical` | Seção 6.4, item 8 |
+
+## Agente 9 (deploy, segurança e SEO)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Cabeçalhos de segurança | `CSP` sem origens externas (`'self'` + `'unsafe-inline'` exigido pela hidratação do Next.js e pelo script estático de tema), `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`; cache imutável em `/_next/static/*` mantido no padrão nativo do Next.js para não interferir em `next dev` | Seção 4 (Agente 9) |
+| SEO e ícone | `robots.ts`, `sitemap.ts` (98 rotas), Open Graph/Twitter em `layout.tsx` e `icon.svg` | Sem 404 de favicon e indexação limpa |
+| Otimização de bundle e LCP | `src/content/catalog.ts` (metadados leves), `src/content/modules-merged.ts`, `src/lib/quiz/helpers.ts`, `src/lib/quiz/rec.ts`, carregamento dinâmico do banco de 401 questões no `ExamRunner`, serialização mínima RSC nas páginas de módulos, `Sidebar` só monta links das lições quando o módulo está expandido, `prefetch={false}` em links de navegação/rodapé/home, `display: 'optional'` nas fontes (`preload: false` em JetBrains Mono), `content-visibility: auto` na colmeia e remoção da animação `opacity: 0` em `.view > *` e de `filter: drop-shadow` nos SVGs animados da home | Reduziu o JS inicial da home de 315,5 KB para 194,4 KB gzip (-38%), zerou o CLS (0,00) e levou Performance mobile (Slow 4G + 4x CPU) a 99-100 com LCP ~1,55 s e TBT <= 10 ms |
+| Orçamento de bundle | `scripts/check-bundle-budget.mjs` no CI: linha de base 194,4 KB gzip na home, falha acima de +10% (214 KB gzip) | Seção 6.4, item 10 |
+| Lighthouse CI | `lighthouserc.json` no CI com `throttlingMethod: "devtools"` (Slow 4G e 4x CPU reais via CDP, evitando o falso acoplamento do Lantern entre `observedLoad` e `LCP` em localhost), exigindo Performance >= 90, A11y >= 95, Boas práticas >= 95, SEO >= 90, LCP <= 2,5 s, CLS <= 0,1, TBT <= 200 ms, salvando artefato em `.lighthouseci` | Seção 6.4, item 9 |
+| Smoke pós-deploy | `.github/workflows/preview-smoke.yml` roda `routes-and-redirects.spec.ts` contra a URL de preview da Vercel em `deployment_status` | Seção 4 (Agente 9, item 5) |

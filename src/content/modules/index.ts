@@ -1,5 +1,4 @@
 // Gerado a partir de legacy/data por scripts/gerar-conteudo.mjs. Não edite o texto à mão.
-
 import { m1 } from './m01';
 import { m2 } from './m02';
 import { m3 } from './m03';

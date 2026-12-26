@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
-import { modules } from '@/content';
+import { moduleCatalog } from '@/content/catalog';
 import { RANKS, rankIdx } from '@/lib/xp';
 
 import { useAppState } from './AppProvider';
@@ -123,11 +123,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     setToggled((prev) => ({ ...prev, [id]: !currentlyOpen }));
   };
 
-  const orderedModules = useMemo(() => [...modules].sort((a, b) => a.n - b.n), []);
+  const orderedModules = useMemo(() => [...moduleCatalog].sort((a, b) => a.n - b.n), []);
 
   return (
     <aside className="side" id="side" aria-label="Menu lateral">
-      <Link className="brand" href="/" onClick={onNavigate}>
+      <Link className="brand" href="/" prefetch={false} onClick={onNavigate}>
         <span className="logo">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.5-1A4.5 4.5 0 0117 18z" fill="#fff" />
@@ -166,6 +166,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
               aria-current={isCurrent ? 'page' : undefined}
               onClick={onNavigate}
             >
@@ -209,46 +210,51 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               </button>
               <div className={`les${isOpen ? ' open' : ''}`}>
                 <div>
-                  <ol>
-                    <li>
-                      <Link
-                        href={modHref}
-                        aria-current={pathname === modHref ? 'page' : undefined}
-                        onClick={onNavigate}
-                      >
-                        <i />
-                        Visão geral
-                      </Link>
-                    </li>
-                    {m.lessons.map((l) => {
-                      const lessonHref = `/modulos/${m.id}/${l.id}`;
-                      const done = Boolean(state.lessons[`${m.id}-${l.id}`]);
-                      return (
-                        <li key={l.id}>
-                          <Link
-                            href={lessonHref}
-                            className={done ? 'ok' : undefined}
-                            aria-current={pathname === lessonHref ? 'page' : undefined}
-                            onClick={onNavigate}
-                          >
-                            <i>{done ? '✓' : ''}</i>
-                            {l.title}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                    <li>
-                      <Link
-                        href={quizHref}
-                        className={`q${quizBest !== null && quizBest >= 70 ? ' ok' : ''}`}
-                        aria-current={pathname === quizHref ? 'page' : undefined}
-                        onClick={onNavigate}
-                      >
-                        <i>{quizBest !== null && quizBest >= 70 ? '✓' : ''}</i>
-                        {`Quiz${quizBest !== null ? ` · ${quizBest}%` : ''}`}
-                      </Link>
-                    </li>
-                  </ol>
+                  {isOpen ? (
+                    <ol>
+                      <li>
+                        <Link
+                          href={modHref}
+                          prefetch={false}
+                          aria-current={pathname === modHref ? 'page' : undefined}
+                          onClick={onNavigate}
+                        >
+                          <i />
+                          Visão geral
+                        </Link>
+                      </li>
+                      {m.lessons.map((l) => {
+                        const lessonHref = `/modulos/${m.id}/${l.id}`;
+                        const done = Boolean(state.lessons[`${m.id}-${l.id}`]);
+                        return (
+                          <li key={l.id}>
+                            <Link
+                              href={lessonHref}
+                              prefetch={false}
+                              className={done ? 'ok' : undefined}
+                              aria-current={pathname === lessonHref ? 'page' : undefined}
+                              onClick={onNavigate}
+                            >
+                              <i>{done ? '✓' : ''}</i>
+                              {l.title}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                      <li>
+                        <Link
+                          href={quizHref}
+                          prefetch={false}
+                          className={`q${quizBest !== null && quizBest >= 70 ? ' ok' : ''}`}
+                          aria-current={pathname === quizHref ? 'page' : undefined}
+                          onClick={onNavigate}
+                        >
+                          <i>{quizBest !== null && quizBest >= 70 ? '✓' : ''}</i>
+                          {`Quiz${quizBest !== null ? ` · ${quizBest}%` : ''}`}
+                        </Link>
+                      </li>
+                    </ol>
+                  ) : null}
                 </div>
               </div>
             </div>

@@ -1,0 +1,34 @@
+name: Smoke pós-deploy (Vercel Preview)
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-preview:
+    name: Smoke E2E no Preview da Vercel
+    if: github.event.deployment_status.state == 'success' && github.event.deployment_status.target_url != '' && github.event.deployment_status.environment != 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      - name: Instalar Chromium do Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Rodar smoke contra a URL de preview
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ github.event.deployment_status.target_url }}
+        run: pnpm exec playwright test tests/e2e/routes-and-redirects.spec.ts --project=chromium

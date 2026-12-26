@@ -3,7 +3,8 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
-import { GLOSSARY_CATEGORIES, glossary } from '@/content';
+import { glossary } from '@/content/glossary';
+import { GLOSSARY_CATEGORIES } from '@/content/types';
 
 const CAT_COLORS: Readonly<Record<string, string>> = {
   Computação: '#ff9900',

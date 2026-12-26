@@ -1,6 +1,9 @@
-import { DOMAINS, TOPIC_MOD, modules, type DomainId, type Question } from '../../content';
-import { shuffle } from '../quiz';
+import { moduleCatalog } from '../../content/catalog';
+import { DOMAINS } from '../../content/domains';
+import { TOPIC_MOD } from '../../content/topic-map';
+import { shuffle } from '../quiz/helpers';
 
+import type { DomainId, Question } from '../../content/types';
 import type { QStat } from '../state';
 
 export const modOf = (q: Question): string | null =>
@@ -8,7 +11,7 @@ export const modOf = (q: Question): string | null =>
 
 export function topicOf(q: Question): string {
   if (q.mod === 'bank') return q.t ?? '';
-  const m = modules.find((x) => x.id === q.mod);
+  const m = moduleCatalog.find((x) => x.id === q.mod);
   return m ? `Módulo ${m.n} · ${m.title}` : q.mod;
 }
 

@@ -27,5 +27,17 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
   const { id } = await params;
   const mod = modules.find((m) => m.id === id);
   if (!mod) notFound();
-  return <ModuleView mod={mod} />;
+  return (
+    <ModuleView
+      mod={{
+        id: mod.id,
+        n: mod.n,
+        domain: mod.domain,
+        title: mod.title,
+        sub: mod.sub,
+        quizCount: mod.quiz?.length ?? 0,
+        lessons: mod.lessons.map((l) => ({ id: l.id, title: l.title, goal: l.goal })),
+      }}
+    />
+  );
 }

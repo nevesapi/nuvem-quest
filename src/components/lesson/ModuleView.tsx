@@ -6,16 +6,28 @@ import { useAppState } from '@/components/shell/AppProvider';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
 import { Honeycomb } from '@/components/visuals/Honeycomb';
 import { ProgressRing } from '@/components/visuals/icons';
-import { DOMAINS, type Module } from '@/content';
+import { DOMAINS } from '@/content/domains';
 
-export function ModuleView({ mod }: { mod: Module }) {
+import type { Module } from '@/content/types';
+
+export type ModuleViewData = Pick<Module, 'id' | 'n' | 'domain' | 'title' | 'sub'> & {
+  readonly quizCount?: number;
+  readonly quiz?: readonly unknown[];
+  readonly lessons: readonly {
+    readonly id: string;
+    readonly title: string;
+    readonly goal: string;
+  }[];
+};
+
+export function ModuleView({ mod }: { mod: ModuleViewData }) {
   const state = useAppState();
   const doneCount = mod.lessons.filter((l) => Boolean(state.lessons[`${mod.id}-${l.id}`])).length;
   const quizRecord = state.quiz[mod.id];
   const quizPassed = quizRecord !== undefined && quizRecord.best >= 70;
   const totalSteps = mod.lessons.length + 1;
   const pct = Math.round(((doneCount + (quizPassed ? 1 : 0)) / totalSteps) * 100);
-  const quizCount = mod.quiz?.length ?? 0;
+  const quizCount = mod.quizCount ?? mod.quiz?.length ?? 0;
 
   return (
     <>

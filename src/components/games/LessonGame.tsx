@@ -3,9 +3,9 @@
 import { useMemo, useState } from 'react';
 
 import { useAppActions } from '@/components/shell/AppProvider';
-import { shuffle } from '@/lib/quiz';
+import { shuffle } from '@/lib/quiz/helpers';
 
-import type { ClassifyGame, Game, MatchGame, OrderGame } from '@/content';
+import type { ClassifyGame, Game, MatchGame, OrderGame } from '@/content/types';
 
 function seededRng(seedStr: string): () => number {
   let a = 2166136261;
