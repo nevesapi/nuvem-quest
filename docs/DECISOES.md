@@ -102,3 +102,13 @@ Mudanças em relação às decisões padrão do plano (seção 1) e escolhas fei
 | Projetos Playwright | `chromium`, `firefox`, `webkit` e `mobile` (390x800, Chromium) contra `pnpm start -p 3100` (ou `PLAYWRIGHT_BASE_URL` no pós-deploy) | Cobre todos os motores e viewport celular contra o build de produção |
 | Cobertura de rotas | Smoke das rotas principais em todos os projetos + varredura das 98 rotas no projeto `chromium` | Mantém tempo de CI enxuto garantindo 0 erros nas 98 rotas |
 | Acessibilidade | `@axe-core/playwright` em home, lição, quiz, simulado e 4 páginas legais nos temas escuro e claro, barrando violações `serious` ou `critical` | Seção 6.4, item 8 |
+
+## Agente 9 (deploy, segurança e SEO)
+
+| Tema | Decisão | Motivo |
+| --- | --- | --- |
+| Cabeçalhos de segurança | `CSP` sem origens externas (`'self'` + `'unsafe-inline'` exigido pela hidratação do Next.js e pelo script estático de tema), `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` e cache imutável em `/_next/static/*` | Seção 4 (Agente 9) |
+| SEO e ícone | `robots.ts`, `sitemap.ts` (98 rotas), Open Graph/Twitter em `layout.tsx` e `icon.svg` | Sem 404 de favicon e indexação limpa |
+| Orçamento de bundle | `scripts/check-bundle-budget.mjs` no CI: linha de base 315,5 KB gzip na home, falha acima de +10% (348 KB gzip) | Seção 6.4, item 10 |
+| Lighthouse CI | `lighthouserc.json` no CI exigindo Performance >= 90, A11y >= 95, Boas práticas >= 95, SEO >= 90, LCP <= 2,5 s, CLS <= 0,1, TBT <= 200 ms, salvando artefato em `.lighthouseci` | Seção 6.4, item 9 |
+| Smoke pós-deploy | `.github/workflows/preview-smoke.yml` roda `routes-and-redirects.spec.ts` contra a URL de preview da Vercel em `deployment_status` | Seção 4 (Agente 9, item 5) |
